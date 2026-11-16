@@ -1,11 +1,11 @@
 {
-  "snapshotDate": "2026-10-19",
+  "snapshotDate": "2026-11-16",
   "data": {
     "browserVersions": {
-      "chrome": "155",
-      "edge": "155",
-      "firefox": "158",
-      "safari": "27"
+      "chrome": "157",
+      "edge": "157",
+      "firefox": "160",
+      "safari": "27.2"
     },
     "results": [
       {
