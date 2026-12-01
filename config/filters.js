@@ -44,6 +44,12 @@ const titleCase = (str) => {
       case 'light-dom-priority':
         title = 'Light DOM Priority';
         break;
+      case 'has':
+        title = ':has()';
+        break;
+      case 'light-dark':
+        // Immediate return to prevent converting dash to a space
+        return 'light-dark()';
       default:
         title = titleCaseFn(str);
         break;
