@@ -1,5 +1,5 @@
 {
-  "snapshotDate": "2026-11-30",
+  "snapshotDate": "2026-12-01",
   "data": {
     "browserVersions": {
       "chrome": "158",
@@ -213,7 +213,7 @@
       },
       {
         "feature": "light-dark",
-        "baseline": "newly",
+        "baseline": "widely",
         "summary": {},
         "failing": null,
         "passing": null

@@ -13,8 +13,8 @@
 
 const button = (content, href, btnSize, btnType) => {
   const type = btnType || 'secondary';
-  const size = btnSize || 'M';
-  const classes = `spectrum-Button spectrum-Button--fill spectrum-Button--${type} spectrum-Button--size${size}`;
+  const sizeClass = btnSize ? ` spectrum-Button--size${btnSize}` : '';
+  const classes = `spectrum-Button spectrum-Button--fill spectrum-Button--${type}${sizeClass}`;
   const label = `<span class="spectrum-Button-label">${content}</span>`;
 
   if (href != '') {

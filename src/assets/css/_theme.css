@@ -12,22 +12,22 @@
  */
 
 :root {
-  --background-neutral-light: var(--spectrum-silver-100);
-  --background-neutral: var(--spectrum-gray-100);
+  --background-neutral-light: rgb(247, 247, 247); /* spectrum-silver-100 */
+  --background-neutral: rgb(233, 233, 233); /* spectrum-gray-100 */
 
-  --text-neutral: var(--spectrum-gray-600);
-  --text-medium: var(--spectrum-gray-700);
-  --text-body: var(--spectrum-gray-800);
+  --text-neutral: rgb(113, 113, 113); /* spectrum-gray-600 */
+  --text-medium: rgb(80, 80, 80); /* spectrum-gray-700 */
+  --text-body: rgb(41, 41, 41); /* spectrum-gray-800 */
 
-  --color-light: var(--spectrum-gray-25);
+  --color-light: rgb(255, 255, 255); /* spectrum-gray-25 */
 
-  --color-supported: var(--spectrum-blue-900);
-  --color-accepted: var(--spectrum-celery-500);
-  --color-caution: var(--spectrum-yellow-300);
-  --color-negative: var(--spectrum-red-900);
+  --color-supported: rgb(59, 99, 251); /* spectrum-blue-900 */
+  --color-accepted: rgb(110, 206, 42); /* spectrum-celery-500 */
+  --color-caution: rgb(255, 222, 44); /* spectrum-yellow-300 */
+  --color-negative: rgb(215, 50, 32); /* spectrum-red-900 */
 
   --color-passing: #c5ff9c;
-  --color-failing: var(--spectrum-red-300);
+  --color-failing: rgb(255, 214, 209); /* spectrum-red-300 */
 
   --color-stable: #1d883d;
   --color-warning: #cf4915;
@@ -35,13 +35,7 @@
   --color-adobe: #d42d19;
 
   --gradient-start: var(--color-supported);
-  --gradient-mid: var(--spectrum-fuchsia-700);
-  --gradient-stop: var(--spectrum-indigo-1000);
+  --gradient-mid: rgb(223, 77, 245); /* spectrum-fuchsia-700 */
+  --gradient-stop: rgb(99, 56, 238); /* spectrum-indigo-1000 */
   --gradient: linear-gradient(to right, var(--gradient-start), var(--gradient-mid) 70%, var(--gradient-stop) 100%);
-}
-
-.spectrum {
-  --spectrum-sans-font-family-stack:
-    adobe-clean-spectrum-vf, 'Adobe Clean Spectrum VF', 'Source Sans Pro', -apple-system, BlinkMacSystemFont,
-    'Segoe UI', Roboto, Ubuntu, 'Trebuchet MS', 'Lucida Grande', sans-serif;
 }

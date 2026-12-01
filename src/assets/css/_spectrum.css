@@ -11,6 +11,206 @@
  * governing permissions and limitations under the License.
  */
 
-@import '@spectrum-css/tokens/dist/css/index.css';
-@import '@spectrum-css/typography/dist/index.css';
-@import '@spectrum-css/button/dist/index.css';
+.spectrum {
+  --spectrum-sans-font-family-stack:
+    adobe-clean-spectrum-vf, 'Adobe Clean Spectrum VF', 'Source Sans Pro', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, Ubuntu, 'Trebuchet MS', 'Lucida Grande', sans-serif;
+  --spectrum-spacing-100: 8px;
+  --spectrum-spacing-200: 12px;
+  --spectrum-spacing-300: 16px;
+  --spectrum-spacing-400: 24px;
+  --spectrum-spacing-500: 32px;
+  --spectrum-spacing-600: 40px;
+}
+.spectrum-Heading {
+  font-family: var(--spectrum-sans-font-family-stack);
+  font-style: normal;
+  font-weight: 700;
+  font-size: var(--spectrum-heading-font-size, 22px);
+  color: rgb(19, 19, 19);
+  line-height: 1.3;
+  margin-block-start: 0;
+  margin-block-end: 0;
+}
+.spectrum-Heading strong {
+  font-weight: 900;
+}
+.spectrum-Heading em {
+  font-style: italic;
+  font-weight: 700;
+}
+.spectrum-Heading strong em {
+  font-weight: 900;
+}
+.spectrum-Heading--sizeL {
+  --spectrum-heading-font-size: 28px;
+}
+.spectrum-Heading--sizeXXL {
+  --spectrum-heading-font-size: 45px;
+}
+.spectrum-Heading--sizeL,
+.spectrum-Heading--sizeXXL {
+  font-weight: 800;
+  line-height: 1.1;
+}
+.spectrum-Body {
+  font-family: var(--spectrum-sans-font-family-stack);
+  font-style: normal;
+  font-weight: 400;
+  font-size: var(--spectrum-body-font-size, 16px);
+  color: rgb(41, 41, 41);
+  margin-block-start: 0;
+  margin-block-end: 0;
+  line-height: 1.5;
+}
+.spectrum-Body em {
+  font-style: italic;
+  font-weight: 400;
+}
+.spectrum-Body strong,
+.spectrum-Body .spectrum-Body-strong {
+  font-weight: 700;
+}
+.spectrum-Body strong em {
+  font-weight: 700;
+}
+.spectrum-Body--sizeXS {
+  --spectrum-body-font-size: 12px;
+  line-height: 1.3;
+}
+.spectrum-Body--sizeS {
+  --spectrum-body-font-size: 14px;
+}
+.spectrum-Body--sizeL {
+  --spectrum-body-font-size: 18px;
+}
+.spectrum-Body--sizeXXXL {
+  --spectrum-body-font-size: 25px;
+}
+.spectrum-Button {
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  overflow: visible;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  font-family: var(--spectrum-sans-font-family-stack);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.3;
+  text-decoration: none;
+  text-transform: none;
+  vertical-align: top;
+  -webkit-appearance: button;
+  border-radius: var(--spectrum-button-sized-border-radius, calc(var(--spectrum-button-sized-height, 32px) / 2));
+  border-width: 2px;
+  border-style: solid;
+  font-size: var(--spectrum-button-sized-font-size, 14px);
+  font-weight: 700;
+  gap: var(--spectrum-button-sized-padding-label-to-icon, 6px);
+  min-inline-size: calc(var(--spectrum-button-sized-height, 32px) * 2.25);
+  min-block-size: var(--spectrum-button-sized-height, 32px);
+  padding-block: 0;
+  padding-inline: var(--spectrum-button-sized-edge-to-text, 14px);
+  background-color: var(--spectrum-button-background-color-default, rgb(248, 248, 248));
+  border-color: var(--spectrum-button-border-color-default, rgb(198, 198, 198));
+  color: var(--spectrum-button-content-color-default, rgb(41, 41, 41));
+  transition:
+    border var(--spectrum-button-animation-duration, 130ms) linear,
+    color var(--spectrum-button-animation-duration, 130ms) linear,
+    background-color var(--spectrum-button-animation-duration, 130ms) linear;
+}
+a.spectrum-Button {
+  user-select: none;
+  -webkit-appearance: none;
+}
+.spectrum-Button:focus-visible {
+  background-color: var(--spectrum-button-background-color-focus, rgb(233, 233, 233));
+  border-color: var(--spectrum-button-border-color-focus, rgb(143, 143, 143));
+  color: var(--spectrum-button-content-color-focus, rgb(19, 19, 19));
+  outline: 2px solid var(--spectrum-button-focus-indicator-color, rgb(75, 117, 255));
+  outline-offset: 2px;
+}
+.spectrum-Button:active {
+  background-color: var(--spectrum-button-background-color-down, rgb(225, 225, 225));
+  border-color: var(--spectrum-button-border-color-down, rgb(113, 113, 113));
+  color: var(--spectrum-button-content-color-down, rgb(19, 19, 19));
+}
+@media (hover: hover) {
+  .spectrum-Button:hover {
+    background-color: var(--spectrum-button-background-color-hover, rgb(233, 233, 233));
+    border-color: var(--spectrum-button-border-color-hover, rgb(143, 143, 143));
+    color: var(--spectrum-button-content-color-hover, rgb(19, 19, 19));
+  }
+}
+.spectrum-Button-label {
+  padding-block-start: calc(var(--spectrum-button-sized-top-to-text, 7px) - 2px);
+  padding-block-end: calc(var(--spectrum-button-sized-bottom-to-text, 8px) - 2px);
+  line-height: 1.2;
+  align-self: start;
+  justify-self: center;
+  text-align: center;
+}
+.spectrum-Button-label:empty {
+  display: none;
+}
+.spectrum-Button--sizeS {
+  --spectrum-button-sized-height: 24px;
+  --spectrum-button-sized-font-size: 12px;
+  --spectrum-button-sized-edge-to-text: 5px;
+  --spectrum-button-sized-padding-label-to-icon: 5px;
+  --spectrum-button-sized-top-to-text: 5px;
+  --spectrum-button-sized-bottom-to-text: 4px;
+  --spectrum-button-sized-border-radius: 4px;
+}
+.spectrum-Button--sizeL {
+  --spectrum-button-sized-height: 40px;
+  --spectrum-button-sized-font-size: 16px;
+  --spectrum-button-sized-edge-to-text: 18px;
+  --spectrum-button-sized-padding-label-to-icon: 7px;
+  --spectrum-button-sized-top-to-text: 10px;
+  --spectrum-button-sized-bottom-to-text: 10px;
+}
+.spectrum-Button.spectrum-Button--secondary {
+  --spectrum-button-background-color-default: rgb(233, 233, 233);
+  --spectrum-button-background-color-hover: rgb(225, 225, 225);
+  --spectrum-button-background-color-down: rgb(225, 225, 225);
+  --spectrum-button-background-color-focus: rgb(225, 225, 225);
+  --spectrum-button-border-color-default: transparent;
+  --spectrum-button-border-color-hover: transparent;
+  --spectrum-button-border-color-down: transparent;
+  --spectrum-button-border-color-focus: transparent;
+}
+.spectrum-Button.spectrum-Button--staticWhite {
+  --spectrum-button-background-color-default: rgba(255, 255, 255, 0.85);
+  --spectrum-button-background-color-hover: rgba(255, 255, 255, 0.94);
+  --spectrum-button-background-color-down: rgba(255, 255, 255, 0.94);
+  --spectrum-button-background-color-focus: rgba(255, 255, 255, 0.94);
+  --spectrum-button-content-color-default: rgb(0, 0, 0);
+  --spectrum-button-content-color-hover: rgb(0, 0, 0);
+  --spectrum-button-content-color-down: rgb(0, 0, 0);
+  --spectrum-button-content-color-focus: rgb(0, 0, 0);
+  --spectrum-button-border-color-default: transparent;
+  --spectrum-button-border-color-hover: transparent;
+  --spectrum-button-border-color-down: transparent;
+  --spectrum-button-border-color-focus: transparent;
+  --spectrum-button-focus-indicator-color: rgb(255, 255, 255);
+}
+.spectrum-Button.spectrum-Button--staticWhite.spectrum-Button--secondary {
+  --spectrum-button-background-color-default: rgba(255, 255, 255, 0.11);
+  --spectrum-button-background-color-hover: rgba(255, 255, 255, 0.14);
+  --spectrum-button-background-color-down: rgba(255, 255, 255, 0.14);
+  --spectrum-button-background-color-focus: rgba(255, 255, 255, 0.14);
+  --spectrum-button-content-color-default: rgba(255, 255, 255, 0.85);
+  --spectrum-button-content-color-hover: rgba(255, 255, 255, 0.94);
+  --spectrum-button-content-color-down: rgba(255, 255, 255, 0.94);
+  --spectrum-button-content-color-focus: rgba(255, 255, 255, 0.94);
+}
+@media (prefers-reduced-motion: reduce) {
+  .spectrum-Button {
+    --spectrum-button-animation-duration: 0s;
+  }
+}
