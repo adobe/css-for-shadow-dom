@@ -1,7 +1,8 @@
 {
   "wpt": [
     "/css/css-conditional/container-queries/container-for-shadow-dom.html",
-    "/css/css-conditional/container-queries/container-name-tree-scoped.html"
+    "/css/css-conditional/container-queries/container-name-tree-scoped.html",
+    "/css/css-conditional/container-queries/container-name-host-slotted-tree-scoped.html"
   ],
   "baselineFeature": "container-queries",
   "resources": [

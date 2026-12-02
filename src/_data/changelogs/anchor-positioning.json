@@ -1,5 +1,24 @@
 [
   {
+    "id": "2026-12-02-automated",
+    "date": "2026-12-02",
+    "type": "automated",
+    "severity": "regression",
+    "summary": "⚠ 2 regressions",
+    "changes": [
+      {
+        "type": "test-added",
+        "test": "anchor() inside a shadow tree can reference an anchor-name defined in a higher tree",
+        "severity": "regression"
+      },
+      {
+        "type": "test-added",
+        "test": "position-anchor-match-parent-shadow",
+        "severity": "regression"
+      }
+    ]
+  },
+  {
     "id": "2026-04-02-manual",
     "date": "2026-04-02",
     "type": "manual",

@@ -1,7 +1,7 @@
 ---
 title: 'Anchor Positioning'
 description: 'Positions elements relative to anchor elements anywhere on the page, independent of containing block layout.'
-support: 'discouraged'
+support: 'caution'
 baseline: 'limited'
 functional: 'progressing'
 usage: 'cross-context'
@@ -22,6 +22,6 @@ usage: 'cross-context'
 */
 -->
 
-Anchor positioning is spec'd to work within shadow DOM contexts; anchors can be named and positioned within the same shadow tree. Cross-shadow anchoring (referencing an anchor from a different shadow tree) presently has mixed browser support. The `anchor-scope` property for controlling anchor visibility across shadow boundaries shows similar browser inconsistencies.
+Anchors can be named and positioned within the same shadow tree, a shadow host or `::part()` element can be an anchor, `anchor-scope` follows the flat tree, and `@position-try` fallbacks apply to hosts and slotted content. Anchor names are tree-scoped: they do not leak out of a shadow tree, and names in different tree scopes are not confused.
 
-**Not recommended** due to limited browser support, and specificially shadow DOM feature failures. Adoption likely should wait for fully Baseline cross-browser support. Strongly recommend a fallback strategy using positioning libraries like Floating UI.
+Ranked **caution** because the core features are supported, but the inability to anchor to an outer tree's anchor from inside a shadow tree is a significant limitation for component authors. The feature remains Baseline limited availability due to `position-visibility`, which is not shadow DOM specific. Consider a fallback strategy using positioning libraries like Floating UI.

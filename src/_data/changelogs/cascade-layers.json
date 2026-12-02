@@ -1,5 +1,29 @@
 [
   {
+    "id": "2026-12-02-automated",
+    "date": "2026-12-02",
+    "type": "automated",
+    "severity": "regression",
+    "summary": "⚠ 3 regressions",
+    "changes": [
+      {
+        "type": "test-added",
+        "test": ":host styles update after a layer order change",
+        "severity": "regression"
+      },
+      {
+        "type": "test-added",
+        "test": "::slotted() styles update after a layer order change",
+        "severity": "regression"
+      },
+      {
+        "type": "test-added",
+        "test": "::part() styles update after a layer order change",
+        "severity": "regression"
+      }
+    ]
+  },
+  {
     "id": "2025-12-17-automated",
     "date": "2025-12-17",
     "type": "automated",
