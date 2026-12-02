@@ -1,7 +1,7 @@
 ---
 title: 'Popover API'
 description: 'A web API that enables promoting elements to the top layer, escaping containing blocks and superseding z-index layering, solving a common CSS pain point.'
-support: 'supported'
+support: 'acceptable'
 baseline: 'newly'
 functional: 'progressing'
 usage: 'cross-context'

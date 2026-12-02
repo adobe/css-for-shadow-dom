@@ -1,7 +1,7 @@
 ---
 title: 'Container Style Queries'
 description: 'Enable querying the computed value of custom properties on a container and responding by applying rulesets to its children.'
-support: 'acceptable'
+support: 'caution'
 functional: 'critical'
 usage: 'cross-boundary'
 baselineFeature: 'container-style-queries'
@@ -24,4 +24,4 @@ baselineFeature: 'container-style-queries'
 
 Style queries against custom properties set on light DOM ancestors are supported from within the shadow DOM, and the shadow tree's flat tree ancestry is respected. This includes `<slot>` elements as containers for `::slotted()` content, `:host` queried from the outer tree, and `::part()` queried against containers in the shadow tree, including through `exportparts`.
 
-Firefox support for style queries on custom properties is still considered recent, arriving in version 151.
+Ranked **caution** since Firefox support for style queries on custom properties is still considered recent, arriving in version 151.
