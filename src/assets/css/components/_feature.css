@@ -25,19 +25,6 @@
   }
 }
 
-.feature {
-  display: grid;
-  gap: var(--spectrum-spacing-400);
-
-  @media (min-width: 900px) {
-    grid-template-columns: minmax(30ch, 75%) minmax(30ch, 1fr);
-  }
-
-  .layout--feature & {
-    gap: 0;
-  }
-}
-
 .feature-card {
   border-inline-start: 10px solid var(--feature-support-color, var(--color-accepted));
   padding: var(--spectrum-spacing-400) var(--spectrum-spacing-500);

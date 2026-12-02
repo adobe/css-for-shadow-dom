@@ -20,6 +20,19 @@
   overflow-x: auto;
 }
 
+.with-sidebar {
+  display: grid;
+  gap: var(--spectrum-spacing-400);
+
+  @media (min-width: 900px) {
+    grid-template-columns: minmax(30ch, 75%) minmax(30ch, 1fr);
+  }
+
+  .layout--feature & {
+    gap: 0;
+  }
+}
+
 .flex-row {
   display: flex;
   align-items: var(--flex-row-alignment, center);
@@ -46,6 +59,8 @@
   display: grid;
   gap: var(--stack-gap, max(var(--spectrum-spacing-200), 4vh));
   align-items: start;
+  justify-items: start;
+  align-content: start;
 }
 
 .stack--gapS {

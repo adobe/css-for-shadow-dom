@@ -62,6 +62,27 @@ export default async function (eleventyConfig) {
     });
   });
 
+  // Feature categories used to tag articles, where tag names match feature slugs
+  eleventyConfig.addCollection('articleFeatures', (collectionsApi) => {
+    const features = collectionsApi.getFilteredByTag('features');
+    const articles = collectionsApi.getFilteredByTag('articles');
+    const tags = new Set(articles.flatMap((article) => article.data.tags).filter((tag) => tag !== 'articles'));
+
+    return [...tags]
+      .map((slug) => {
+        const feature = features.find((item) => item.fileSlug === slug);
+        const posts = collectionsApi.getFilteredByTags('articles', slug);
+        return {
+          slug,
+          posts,
+          count: posts.length,
+          label: feature?.data.title || slug,
+          featureUrl: feature?.url,
+        };
+      })
+      .sort((a, b) => a.label.toLowerCase().localeCompare(b.label.toLowerCase()));
+  });
+
   // passthroughs
   eleventyConfig.addPassthroughCopy('src/assets/css/styles.css');
   eleventyConfig.addPassthroughCopy('src/assets/images');

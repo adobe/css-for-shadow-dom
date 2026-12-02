@@ -49,7 +49,7 @@ a:not([class]) {
 
 a {
   text-decoration-thickness: 0.08em;
-  text-underline-offset: max(0.15em, 1px);
+  text-underline-offset: max(0.35em, 1px);
 }
 
 p,

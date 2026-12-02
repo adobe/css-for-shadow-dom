@@ -4,6 +4,10 @@
     "url": "/about/"
   },
   {
+    "title": "Articles",
+    "url": "/articles/"
+  },
+  {
     "title": "Contribute",
     "url": "/contributing/"
   }
