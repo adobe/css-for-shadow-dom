@@ -89,6 +89,16 @@ const markdown = (content) => {
   }).renderInline(content);
 };
 
+// Articles sharing any non-"articles" tag with the current article, most recent first
+const relatedArticles = (articles = [], tags = [], currentUrl, limit = 3) => {
+  const sharedTags = [tags].flat().filter((tag) => tag && tag !== 'articles');
+
+  return articles
+    .filter((article) => article.url !== currentUrl && article.data.tags?.some((tag) => sharedTags.includes(tag)))
+    .sort((a, b) => b.date - a.date)
+    .slice(0, limit);
+};
+
 export default {
   toISOString,
   formatDate,
@@ -100,4 +110,5 @@ export default {
   testStatus,
   changelogEntryTitle,
   markdown,
+  relatedArticles,
 };

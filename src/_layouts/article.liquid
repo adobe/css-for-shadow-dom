@@ -29,7 +29,9 @@ layout: base.liquid
   <article class='flow-content'>
     {{ content }}
   </article>
-  <aside>
+  <aside class='stack stack--gapM'>
+    {% assign relatedArticles = collections.articles | relatedArticles: tags, page.url %}
+    {% include 'components/related-articles', articles: relatedArticles %}
     {% button 'View All Articles', '/articles/', 'S' %}
   </aside>
 </main>

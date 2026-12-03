@@ -1,5 +1,5 @@
 {
-  "snapshotDate": "2026-12-02",
+  "snapshotDate": "2026-12-03",
   "data": {
     "browserVersions": {
       "chrome": "158",
@@ -214,7 +214,7 @@
           "chrome": "fails",
           "edge": "fails",
           "firefox": "fails",
-          "safari": "passes"
+          "safari": "fails"
         },
         "failing": {
           "host-has-internal-001": {
@@ -233,7 +233,7 @@
             "chrome": "PASS",
             "edge": "PASS",
             "firefox": "FAIL",
-            "safari": "PASS"
+            "safari": "FAIL"
           },
           "host-has-internal-004": {
             "chrome": "PASS",
@@ -245,7 +245,7 @@
             "chrome": "FAIL",
             "edge": "FAIL",
             "firefox": "PASS",
-            "safari": "PASS"
+            "safari": "FAIL"
           },
           "slotted-has-002": {
             "chrome": "FAIL",

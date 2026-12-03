@@ -17,6 +17,9 @@ import shortcodes from './config/shortcodes.js';
 import plugins from './config/plugins/index.js';
 import pluginIcons from 'eleventy-plugin-icons';
 
+const compareTitles = (a, b) => (a || '').toLowerCase().localeCompare((b || '').toLowerCase());
+const sortByTitle = (items) => items.sort((a, b) => compareTitles(a.data.title, b.data.title));
+
 export default async function (eleventyConfig) {
   // Filters
   Object.keys(filters).forEach((filterName) => {
@@ -52,15 +55,9 @@ export default async function (eleventyConfig) {
     },
   });
 
-  eleventyConfig.addCollection('alphaOrderFeatures', (collectionsApi) => {
-    const allFeatures = collectionsApi.getFilteredByTag('features');
-
-    return allFeatures.sort((a, b) => {
-      const titleA = (a.data.title || '').toLowerCase();
-      const titleB = (b.data.title || '').toLowerCase();
-      return titleA.localeCompare(titleB);
-    });
-  });
+  eleventyConfig.addCollection('alphaOrderFeatures', (collectionsApi) =>
+    sortByTitle(collectionsApi.getFilteredByTag('features')),
+  );
 
   // Feature categories used to tag articles, where tag names match feature slugs
   eleventyConfig.addCollection('articleFeatures', (collectionsApi) => {
@@ -80,7 +77,25 @@ export default async function (eleventyConfig) {
           featureUrl: feature?.url,
         };
       })
-      .sort((a, b) => a.label.toLowerCase().localeCompare(b.label.toLowerCase()));
+      .sort((a, b) => compareTitles(a.label, b.label));
+  });
+
+  // Latest article per feature slug for the home page article CTA. Articles tagged with
+  // multiple features are only assigned to the first feature in alphabetical order.
+  eleventyConfig.addCollection('featureArticleCtas', (collectionsApi) => {
+    const features = sortByTitle(collectionsApi.getFilteredByTag('features'));
+    const articles = collectionsApi.getFilteredByTag('articles').sort((a, b) => b.date - a.date);
+    const ctas = {};
+
+    articles.forEach((article) => {
+      const firstFeature = features.find((feature) => article.data.tags.includes(feature.fileSlug));
+
+      if (firstFeature && !ctas[firstFeature.fileSlug]) {
+        ctas[firstFeature.fileSlug] = article;
+      }
+    });
+
+    return ctas;
   });
 
   // passthroughs

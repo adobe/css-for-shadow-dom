@@ -64,13 +64,15 @@ permalink: "/"
           </div>
         </div>
 
-        {% comment %}
-          TODO: populate once Blog is an available feature
-          <div class="feature-card__blog-cta padded">
-              <h3 class="spectrum-Body spectrum-Body--sizeS"><em>From the Blog - July 9</em></h3>
-              <a href="" class="link-subtle spectrum-Body-strong">A linked blog post title that pertains to this feature’s support</a>
-          </div>
-        {% endcomment %}
+        {% assign articlePost = collections.featureArticleCtas[feature.fileSlug] %}
+        {% if articlePost %}
+          <aside class='feature-card__article-cta padded'>
+            <h3 class='spectrum-Body spectrum-Body--sizeS'>
+              <em>Related Article - {{ articlePost.date | formatDate: 'MMMM D' }}</em>
+            </h3>
+            <a href='{{ articlePost.url }}' class='link-subtle spectrum-Body-strong'>{{ articlePost.data.title }}</a>
+          </aside>
+        {% endif %}
 
         {% if feature.data.wpt %}
           <div class='feature-card__wpt'>
