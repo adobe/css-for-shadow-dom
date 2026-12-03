@@ -2,6 +2,7 @@
   "wpt": [
     "/html/semantics/popovers/popover-shadow-dom.html",
     "/html/semantics/popovers/popover-focus-inside-shadow-dom.html",
+    "/html/semantics/popovers/popover-shadowhost-focus-navigation.html",
     "/html/semantics/popovers/popover-shadowhost-focus.html"
   ],
   "resources": [

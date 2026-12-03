@@ -1,5 +1,5 @@
 {
-  "snapshotDate": "2026-12-01",
+  "snapshotDate": "2026-12-02",
   "data": {
     "browserVersions": {
       "chrome": "158",
@@ -12,18 +12,32 @@
         "feature": "anchor-positioning",
         "baseline": "limited",
         "summary": {
-          "chrome": "passes",
-          "edge": "passes",
-          "firefox": "passes",
-          "safari": "passes"
+          "chrome": "fails",
+          "edge": "fails",
+          "firefox": "fails",
+          "safari": "fails"
         },
-        "failing": null,
+        "failing": {
+          "anchor() inside a shadow tree can reference an anchor-name defined in a higher tree": {
+            "chrome": "FAIL",
+            "edge": "FAIL",
+            "firefox": "FAIL",
+            "safari": "FAIL"
+          },
+          "position-anchor-match-parent-shadow": {
+            "chrome": "FAIL",
+            "edge": "FAIL",
+            "firefox": "FAIL",
+            "safari": "FAIL"
+          }
+        },
         "passing": [
           "Should be able to set anchor-name to a shadow DOM part and anchor to it",
           "Should be able to set anchor-name to the shadow host and anchor to it",
           "anchor-name should not leak out of a shadow tree",
           "anchor() in shadow tree should not match host anchor-name",
           "Anchor names in different tree scopes should not be confused",
+          "anchor() outside a shadow tree cannot reference an anchor-name defined in a lower shadow tree",
           "anchor-scope:all is tree-scoped",
           "anchor-scope scopes to the flat tree",
           "anchor-scope matches tree-scoped names",
@@ -121,6 +135,18 @@
             "edge": "PASS",
             "firefox": "PASS",
             "safari": "FAIL"
+          },
+          "Slotted host's :host size query matches name set by :host of the slot's host": {
+            "chrome": "PASS",
+            "edge": "PASS",
+            "firefox": "PASS",
+            "safari": "FAIL"
+          },
+          "Slotted host's :host style query matches name set by :host of the slot's host": {
+            "chrome": "PASS",
+            "edge": "PASS",
+            "firefox": "PASS",
+            "safari": "FAIL"
           }
         },
         "passing": [
@@ -148,6 +174,37 @@
           "Outer scope query should match container-name set by :host rule in shadow tree",
           "Inner scope query should match container-name set by :host rule in shadow tree",
           "Inner scope query containing ::slotted should match container-name set by :host rule in shadow tree"
+        ]
+      },
+      {
+        "feature": "container-style-queries",
+        "baseline": "newly",
+        "summary": {
+          "chrome": "passes",
+          "edge": "passes",
+          "firefox": "passes",
+          "safari": "fails"
+        },
+        "failing": {
+          "Match the ::part as a container for ::before on ::part elements": {
+            "chrome": "PASS",
+            "edge": "PASS",
+            "firefox": "PASS",
+            "safari": "FAIL"
+          }
+        },
+        "passing": [
+          "Match container in outer tree",
+          "Match container in the shadow tree for a host child in the host child's tree scope",
+          "Match <slot> as a container for ::slotted element",
+          "Match container in outer tree for :host",
+          "Match ::part's parent in the shadow tree as the container for ::part",
+          "Match ::slotted as a container for its ::before",
+          "Match container in outer tree for :host::before",
+          "Match container for ::part selector in inner shadow tree for exportparts",
+          "Match container for slot light tree child fallback",
+          "Should match parent container inside shadow tree for ::part()",
+          "A :host::part rule matching a container in the shadow tree"
         ]
       },
       {
@@ -251,6 +308,12 @@
             "edge": "PASS",
             "firefox": "PASS",
             "safari": "FAIL"
+          },
+          "Focus behavior of popover that is shadow host": {
+            "chrome": "PASS",
+            "edge": "PASS",
+            "firefox": "PASS",
+            "safari": "FAIL"
           }
         },
         "passing": [
@@ -286,6 +349,13 @@
           "scope-shadow-sharing",
           ":scope does not match in shadow root"
         ]
+      },
+      {
+        "feature": "subgrid",
+        "baseline": "widely",
+        "summary": {},
+        "failing": null,
+        "passing": null
       }
     ]
   }

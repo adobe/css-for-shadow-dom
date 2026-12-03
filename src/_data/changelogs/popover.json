@@ -1,5 +1,19 @@
 [
   {
+    "id": "2026-12-02-automated",
+    "date": "2026-12-02",
+    "type": "automated",
+    "severity": "regression",
+    "summary": "⚠ 1 regressions",
+    "changes": [
+      {
+        "type": "test-added",
+        "test": "Focus behavior of popover that is shadow host",
+        "severity": "regression"
+      }
+    ]
+  },
+  {
     "id": "2026-06-09-automated",
     "date": "2026-06-09",
     "type": "automated",
