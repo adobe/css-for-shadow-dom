@@ -18,6 +18,7 @@
 {%- assign pageCanonicalUrl = page.url | htmlBaseUrl: meta.origin -%}
 {%- assign defaultOpenGraphImage = '/assets/images/open-graph-image.jpg' | htmlBaseUrl: meta.origin -%}
 {%- assign feedUrl = '/feed.xml' | htmlBaseUrl: meta.origin -%}
+{%- assign articlesFeedUrl = '/articles/feed.xml' | htmlBaseUrl: meta.origin -%}
 
 {%- if title -%}
   {% if page.url != '/' %}
@@ -31,6 +32,12 @@
   {%- assign pageDescription = description -%}
 {%- endif -%}
 
+{%- if tags contains 'articles' -%}
+  {%- assign openGraphType = 'article' -%}
+{%- else -%}
+  {%- assign openGraphType = 'website' -%}
+{%- endif -%}
+
 <meta charset='UTF-8'>
 <meta name='viewport' content='width=device-width, initial-scale=1.0'>
 <title>{{ pageTitle }}</title>
@@ -42,7 +49,7 @@
 <link rel='canonical' href='{{ pageCanonicalUrl }}'>
 
 <meta property='og:url' content='{{ pageCanonicalUrl }}'>
-<meta property='og:type' content='website'>
+<meta property='og:type' content='{{ openGraphType }}'>
 <meta property='og:title' content='{{ pageTitle }}'>
 <meta property='og:image' content='{{ defaultOpenGraphImage }}'>
 <meta property='og:image:alt' content='{{ meta.siteName }}'>
@@ -51,8 +58,26 @@
 <meta property='og:description' content='{{ pageDescription }}'>
 <meta property='og:site_name' content='{{ meta.siteName }}'>
 <meta property='og:locale' content='{{ meta.locale }}'>
+{%- if openGraphType == 'article' %}
+  <meta property='article:published_time' content='{{ page.date | toISOString }}'>
+  {%- if authors %}
+    <meta property='article:author' content='{{ authors }}'>
+    <meta name='author' content='{{ authors }}'>
+  {%- endif %}
+  {%- for tag in tags %}
+    {%- unless tag == 'articles' %}
+      <meta property='article:tag' content='{{ tag | titleCase }}'>
+    {%- endunless %}
+  {%- endfor %}
+{%- endif %}
 
-<link href='{{ feedUrl }}' rel='alternate' title='{{ meta.siteName }} RSS feed'>
+<link href='{{ feedUrl }}' rel='alternate' title='{{ meta.siteName }} Changelog feed'>
+<link
+  href='{{ articlesFeedUrl }}'
+  rel='alternate'
+  type='application/atom+xml'
+  title='{{ meta.siteName }} Articles feed'
+>
 
 <link rel='icon' href='/assets/images/favicon.ico' sizes='any'>
 <link rel='icon' href='/assets/images/favicon.svg' type='image/svg+xml'>

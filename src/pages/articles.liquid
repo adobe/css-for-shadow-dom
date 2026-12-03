@@ -27,7 +27,7 @@ layout: base.liquid
 
 <main class='wrapper with-sidebar'>
   <div class='stack'>
-    {% for post in collections.articles %}
+    {% for post in collections.articles reversed %}
       <article class='flow-content'>
         <h2>
           <a href='{{ post.url }}'>{{ post.data.title }}</a>

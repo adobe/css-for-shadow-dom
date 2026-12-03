@@ -62,13 +62,35 @@ export default async function (eleventyConfig) {
   // Feature categories used to tag articles, where tag names match feature slugs
   eleventyConfig.addCollection('articleFeatures', (collectionsApi) => {
     const features = collectionsApi.getFilteredByTag('features');
+    const featureSlugs = features.map((feature) => feature.fileSlug);
     const articles = collectionsApi.getFilteredByTag('articles');
     const tags = new Set(articles.flatMap((article) => article.data.tags).filter((tag) => tag !== 'articles'));
+
+    const tagIssues = articles
+      .map((article) => ({
+        path: article.inputPath,
+        unknownTags: article.data.tags.filter((tag) => tag !== 'articles' && !featureSlugs.includes(tag)),
+      }))
+      .filter(({ unknownTags }) => unknownTags.length);
+
+    if (tagIssues.length) {
+      const details = tagIssues.map(({ path, unknownTags }) => `  ${path}: ${unknownTags.join(', ')}`).join('\n');
+      const message = `[Articles] Tags that don't match a feature slug:\n${details}`;
+
+      // Fail production builds; dev only warns so the server keeps running
+      if (process.env.ENV === 'prod') {
+        throw new Error(message);
+      }
+
+      const yellowBold = (str) => `\x1b[1;33m${str}\x1b[0m`;
+      const divider = yellowBold('⚠'.repeat(40));
+      console.warn(`\n${divider}\n${yellowBold(message)}\n${divider}\n`);
+    }
 
     return [...tags]
       .map((slug) => {
         const feature = features.find((item) => item.fileSlug === slug);
-        const posts = collectionsApi.getFilteredByTags('articles', slug);
+        const posts = collectionsApi.getFilteredByTags('articles', slug).reverse();
         return {
           slug,
           posts,
