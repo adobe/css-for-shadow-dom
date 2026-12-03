@@ -22,7 +22,8 @@
   --spectrum-spacing-500: 32px;
   --spectrum-spacing-600: 40px;
 }
-.spectrum-Heading {
+.spectrum-Heading,
+.post :is(h2, h3, h4) {
   font-family: var(--spectrum-sans-font-family-stack);
   font-style: normal;
   font-weight: 700;
@@ -42,7 +43,8 @@
 .spectrum-Heading strong em {
   font-weight: 900;
 }
-.spectrum-Heading--sizeL {
+.spectrum-Heading--sizeL,
+.post h2 {
   --spectrum-heading-font-size: 28px;
 }
 .spectrum-Heading--sizeXXL {

@@ -40,8 +40,8 @@
 
 <meta charset='UTF-8'>
 <meta name='viewport' content='width=device-width, initial-scale=1.0'>
-<title>{{ pageTitle }}</title>
-<meta name='description' content='{{ pageDescription }}'>
+<title>{{ pageTitle | escape }}</title>
+<meta name='description' content='{{ pageDescription | escape }}'>
 <meta name='theme-color' content='{{ meta.themeColor }}'>
 <meta name='generator' content='{{ eleventy.generator }}'>
 <meta name='color-scheme' content='light'>
@@ -50,23 +50,23 @@
 
 <meta property='og:url' content='{{ pageCanonicalUrl }}'>
 <meta property='og:type' content='{{ openGraphType }}'>
-<meta property='og:title' content='{{ pageTitle }}'>
+<meta property='og:title' content='{{ pageTitle | escape }}'>
 <meta property='og:image' content='{{ defaultOpenGraphImage }}'>
 <meta property='og:image:alt' content='{{ meta.siteName }}'>
 <meta property='og:image:width' content='1200'>
 <meta property='og:image:height' content='630'>
-<meta property='og:description' content='{{ pageDescription }}'>
+<meta property='og:description' content='{{ pageDescription | escape }}'>
 <meta property='og:site_name' content='{{ meta.siteName }}'>
 <meta property='og:locale' content='{{ meta.locale }}'>
 {%- if openGraphType == 'article' %}
   <meta property='article:published_time' content='{{ page.date | toISOString }}'>
   {%- if authors %}
-    <meta property='article:author' content='{{ authors }}'>
-    <meta name='author' content='{{ authors }}'>
+    <meta property='article:author' content='{{ authors | escape }}'>
+    <meta name='author' content='{{ authors | escape }}'>
   {%- endif %}
   {%- for tag in tags %}
     {%- unless tag == 'articles' %}
-      <meta property='article:tag' content='{{ tag | titleCase }}'>
+      <meta property='article:tag' content='{{ tag | titleCase | escape }}'>
     {%- endunless %}
   {%- endfor %}
 {%- endif %}

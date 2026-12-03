@@ -31,9 +31,7 @@
 @import 'components/_feature.css' layer(components);
 @import 'components/_support-definitions.css' layer(components);
 @import 'components/_wpt.css' layer(components);
+@import 'components/_prism.css' layer(components);
 @import 'components/_related-issues.css' layer(components);
-
-/* Plugins */
-/* @import "plugins/prism.css"; */
 
 @import '_utilities.css' layer(utilities);

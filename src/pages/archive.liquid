@@ -30,34 +30,11 @@ permalink: "/articles/feature/{{ feature.slug }}/"
 <main class='wrapper with-sidebar'>
   <div class='stack'>
     {% for post in feature.posts %}
-      <article class='flow-content'>
-        <h2>
-          <a href='{{ post.url }}'>{{ post.data.title }}</a>
-        </h2>
-        <p class='spectrum-Body spectrum-Body--sizeS'>
-          <em>{{ post.date | date: '%B %-d, %Y' }} • {{ post.data.authors }}</em>
-        </p>
-        <p>
-          {{ post.data.description }}
-          <a href='{{ post.url }}'
-            >Continue reading<span class='visually-hidden'> {{ post.data.title }}</span
-            ><span aria-hidden='true'> &gt;</span></a
-          >
-        </p>
-      </article>
+      {% include 'components/article-summary' %}
     {% endfor %}
   </div>
   <aside class='stack stack--gapM'>
-    <div>
-      <h3 class='spectrum-Body spectrum-Body-strong'>Features</h3>
-      <ul class='spectrum-Body spectrum-Body--sizeS stack stack--gapS'>
-        {% for feature in collections.articleFeatures %}
-          <li>
-            <a href='/articles/feature/{{ feature.slug }}/'>{{ feature.label }} ({{ feature.count }})</a>
-          </li>
-        {% endfor %}
-      </ul>
-    </div>
+    {% include 'components/article-features' %}
     {% button 'View All Articles', '/articles/', 'S' %}
   </aside>
 </main>
