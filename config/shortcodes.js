@@ -12,12 +12,13 @@
  */
 
 import { titleCase } from 'title-case';
-import supportLevels from '../src/_data/support-levels.js';
+import supportLevels, { shortSupportLevels } from '../src/_data/support-levels.js';
 
-const support = (supportLevel) => {
+const support = (supportLevel, short = false) => {
   const tagClass = `tag tag--${supportLevel} spectrum-Body spectrum-Body--sizeXS`;
+  const label = short ? shortSupportLevels[supportLevel] : supportLevels[supportLevel];
 
-  return `<span class="${tagClass}">${supportLevels[supportLevel]}</span>`;
+  return `<span class="${tagClass}">${label}</span>`;
 };
 
 const severity = (level) => {

@@ -12,8 +12,15 @@
  */
 
 export default {
-  acceptable: 'Acceptable Support',
   supported: 'Supported Per Spec',
+  acceptable: 'Acceptable Support',
   caution: 'Use With Caution',
   discouraged: 'Not Recommended',
+};
+
+export const shortSupportLevels = {
+  supported: 'Per Spec',
+  acceptable: 'Acceptable',
+  caution: 'Caution',
+  discouraged: 'Not Ready',
 };

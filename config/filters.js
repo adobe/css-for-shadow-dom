@@ -16,6 +16,7 @@ import relativeTime from 'dayjs/plugin/relativeTime.js';
 import slugify from 'slugify';
 import { titleCase as titleCaseFn } from 'title-case';
 import markdownIt from 'markdown-it';
+import supportLevels from '../src/_data/support-levels.js';
 
 dayjs.extend(relativeTime);
 
@@ -99,6 +100,24 @@ const relatedArticles = (articles = [], tags = [], currentUrl, limit = 3) => {
     .slice(0, limit);
 };
 
+// Features matching the given tags, ordered by support level then title
+const featuresBySupport = (features = [], tags = []) => {
+  const levels = Object.keys(supportLevels);
+  const tagList = [tags].flat();
+  const levelIndex = (feature) => {
+    const index = levels.indexOf(feature.data.support);
+    return index === -1 ? levels.length : index;
+  };
+
+  return features
+    .filter((feature) => tagList.includes(feature.fileSlug))
+    .sort(
+      (a, b) =>
+        levelIndex(a) - levelIndex(b) ||
+        (a.data.title || '').toLowerCase().localeCompare((b.data.title || '').toLowerCase()),
+    );
+};
+
 export default {
   toISOString,
   formatDate,
@@ -111,4 +130,5 @@ export default {
   changelogEntryTitle,
   markdown,
   relatedArticles,
+  featuresBySupport,
 };

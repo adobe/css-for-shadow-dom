@@ -97,3 +97,18 @@
     transform: translateX(calc(-100% - 11px));
   }
 }
+
+.feature-support-summary {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--spectrum-spacing-200) var(--spectrum-spacing-300);
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+  }
+}

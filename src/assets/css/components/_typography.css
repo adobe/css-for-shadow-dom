@@ -82,3 +82,8 @@ blockquote {
     line-height: 1.75;
   }
 }
+
+::selection {
+  background-color: var(--color-supported);
+  color: white;
+}

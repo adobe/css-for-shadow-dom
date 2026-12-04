@@ -1,5 +1,6 @@
 ---
 layout: base.liquid
+hideFooterKeys: true
 ---
 {% comment %}
   /*
@@ -32,6 +33,7 @@ layout: base.liquid
   <aside class='stack stack--gapM'>
     {% assign relatedArticles = collections.articles | relatedArticles: tags, page.url %}
     {% include 'components/related-articles', articles: relatedArticles %}
+    {% include 'components/feature-support-summary', featureTags: tags %}
     {% button 'View All Articles', '/articles/', 'S' %}
   </aside>
 </main>

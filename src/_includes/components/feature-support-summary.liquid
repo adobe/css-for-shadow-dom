@@ -1,0 +1,29 @@
+{% comment %}
+  /*
+   * Copyright 2026 Adobe. All rights reserved.
+   *
+   * This file is licensed to you under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License. You may obtain a copy
+   * of the License at <http://www.apache.org/licenses/LICENSE-2.0>
+   *
+   * Unless required by applicable law or agreed to in writing, software distributed under
+   * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR REPRESENTATIONS
+   * OF ANY KIND, either express or implied. See the License for the specific language
+   * governing permissions and limitations under the License.
+  */
+{% endcomment %}
+
+{% assign summaryFeatures = collections.features | featuresBySupport: featureTags %}
+{% if summaryFeatures.size > 0 %}
+  <div class='stack stack--gapM'>
+    <h3 class='spectrum-Body spectrum-Body-strong'>Feature Support Summary</h3>
+    <ul class='feature-support-summary spectrum-Body spectrum-Body--sizeS' role='list'>
+      {% for summaryFeature in summaryFeatures %}
+        <li>
+          {% support summaryFeature.data.support, true %}
+          <a href='{{ summaryFeature.url }}' class='link-subtle'>{{ summaryFeature.data.title }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}

@@ -15,58 +15,63 @@
 
 <footer>
   <div class='wrapper'>
-    <h2 class='visually-hidden'>Support Definition Keys</h2>
-    <div id='keys'>
-      <div class='stack stack--gapS'>
-        <h3 class='spectrum-Body spectrum-Body--sizeS spectrum-Body-strong text-color--medium'>Support Categories</h3>
-        <ul role='list' class='stack stack--gapS'>
-          <li>{% support "supported" %}</li>
-          <li>{% support "acceptable" %}</li>
-          <li>{% support "caution" %}</li>
-          <li>{% support "discouraged" %}</li>
-        </ul>
+    {% unless hideFooterKeys %}
+      <h2 class='visually-hidden'>Support Definition Keys</h2>
+      <div id='keys'>
+        <div class='stack stack--gapS'>
+          <h3 class='spectrum-Body spectrum-Body--sizeS spectrum-Body-strong text-color--medium'>Support Categories</h3>
+          <ul role='list' class='stack stack--gapS'>
+            <li>{% support "supported" %}</li>
+            <li>{% support "acceptable" %}</li>
+            <li>{% support "caution" %}</li>
+            <li>{% support "discouraged" %}</li>
+          </ul>
+        </div>
+        <div class='stack stack--gapS'>
+          <h3 class='spectrum-Body spectrum-Body--sizeS spectrum-Body-strong text-color--medium'>
+            Functional Support Key
+          </h3>
+          <ul role='list' class='stack stack--gapS icon-list'>
+            {%- for item in functional-levels -%}
+              {%- assign label = item[0] -%}
+              {%- assign description = item[1] -%}
+              {% assign iconName = 'functional-' | append: label %}
+              <li class='spectrum-Body spectrum-Body--sizeXS'>
+                <span class='icon'>
+                  {% icon iconName %}
+                </span>
+                <span>
+                  <strong>{{ label | titleCase }}:</strong>
+                  {{ description }}
+                </span>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+        <div class='stack stack--gapS'>
+          <h3 class='spectrum-Body spectrum-Body--sizeS spectrum-Body-strong text-color--medium'>
+            Shadow DOM Usage Key
+          </h3>
+          <ul role='list' class='stack stack--gapS icon-list'>
+            {%- for item in shadow-dom-usage-types -%}
+              {%- assign label = item[0] -%}
+              {%- assign description = item[1] -%}
+              {% assign iconName = 'usage-' | append: label %}
+              <li class='spectrum-Body spectrum-Body--sizeXS'>
+                <span class='icon'>
+                  {% icon iconName %}
+                </span>
+                <span>
+                  <strong>{{ label | titleCase }}:</strong>
+                  {{ description }}
+                </span>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
       </div>
-      <div class='stack stack--gapS'>
-        <h3 class='spectrum-Body spectrum-Body--sizeS spectrum-Body-strong text-color--medium'>
-          Functional Support Key
-        </h3>
-        <ul role='list' class='stack stack--gapS icon-list'>
-          {%- for item in functional-levels -%}
-            {%- assign label = item[0] -%}
-            {%- assign description = item[1] -%}
-            {% assign iconName = 'functional-' | append: label %}
-            <li class='spectrum-Body spectrum-Body--sizeXS'>
-              <span class='icon'>
-                {% icon iconName %}
-              </span>
-              <span>
-                <strong>{{ label | titleCase }}:</strong>
-                {{ description }}
-              </span>
-            </li>
-          {%- endfor -%}
-        </ul>
-      </div>
-      <div class='stack stack--gapS'>
-        <h3 class='spectrum-Body spectrum-Body--sizeS spectrum-Body-strong text-color--medium'>Shadow DOM Usage Key</h3>
-        <ul role='list' class='stack stack--gapS icon-list'>
-          {%- for item in shadow-dom-usage-types -%}
-            {%- assign label = item[0] -%}
-            {%- assign description = item[1] -%}
-            {% assign iconName = 'usage-' | append: label %}
-            <li class='spectrum-Body spectrum-Body--sizeXS'>
-              <span class='icon'>
-                {% icon iconName %}
-              </span>
-              <span>
-                <strong>{{ label | titleCase }}:</strong>
-                {{ description }}
-              </span>
-            </li>
-          {%- endfor -%}
-        </ul>
-      </div>
-    </div>
+    {% endunless %}
+
     <div id='footer-meta' class='spectrum-Body spectrum-Body--sizeS text-color--medium flex-row flex-row--wrap'>
       <div class='footer__copyright'>
         <p class='spectrum-Body-strong'>
