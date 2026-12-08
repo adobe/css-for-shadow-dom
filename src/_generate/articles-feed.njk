@@ -23,9 +23,14 @@ eleventyExcludeFromCollections: true
         <updated>{{ post.date | dateToRfc3339 }}</updated>
         <id>{{ absolutePostUrl }}</id>
         {%- if post.data.authors %}
+        {%- set authorList = post.data.authors.split(",") if post.data.authors is string else post.data.authors %}
+        {%- for author in authorList %}
+        {%- if author | trim %}
         <author>
-            <name>{{ post.data.authors | escape }}</name>
+            <name>{{ author | trim | escape }}</name>
         </author>
+        {%- endif %}
+        {%- endfor %}
         {%- endif %}
         {%- if post.data.description %}
         <summary>{{ post.data.description | escape }}</summary>

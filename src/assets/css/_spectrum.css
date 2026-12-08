@@ -162,11 +162,10 @@ a.spectrum-Button {
 .spectrum-Button--sizeS {
   --spectrum-button-sized-height: 24px;
   --spectrum-button-sized-font-size: 12px;
-  --spectrum-button-sized-edge-to-text: 5px;
+  --spectrum-button-sized-edge-to-text: 10px;
   --spectrum-button-sized-padding-label-to-icon: 5px;
   --spectrum-button-sized-top-to-text: 5px;
   --spectrum-button-sized-bottom-to-text: 4px;
-  --spectrum-button-sized-border-radius: 4px;
 }
 .spectrum-Button--sizeL {
   --spectrum-button-sized-height: 40px;

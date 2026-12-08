@@ -139,7 +139,11 @@ pre[class*='language-'] {
   cursor: help;
 }
 
-@media screen and (-ms-high-contrast: active) {
+@media screen and (forced-colors: active) {
+  code:not([class*='language-']) {
+    border: 0.5px solid;
+  }
+
   code[class*='language-'],
   pre[class*='language-'] {
     background: window;
@@ -149,6 +153,10 @@ pre[class*='language-'] {
   :not(pre) > code[class*='language-'],
   pre[class*='language-'] {
     background: window;
+  }
+
+  pre[class*='language-'] {
+    border: 1px solid;
   }
 
   .token.important {
