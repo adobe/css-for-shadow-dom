@@ -15,8 +15,8 @@
 
 {% assign summaryFeatures = collections.features | featuresBySupport: featureTags %}
 {% if summaryFeatures.size > 0 %}
-  <div class='stack stack--gapM'>
-    <h3 class='spectrum-Body spectrum-Body-strong'>Feature Support Summary</h3>
+  <div class='stack stack--gapS'>
+    <h3 class='spectrum-Body spectrum-Body--sizeS spectrum-Body-strong'>Feature Support Summary</h3>
     <ul class='feature-support-summary spectrum-Body spectrum-Body--sizeS' role='list'>
       {% for summaryFeature in summaryFeatures %}
         <li>

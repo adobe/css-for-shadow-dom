@@ -31,9 +31,9 @@ hideFooterKeys: true
     {{ content }}
   </article>
   <aside class='stack stack--gapM'>
+    {% include 'components/feature-support-summary', featureTags: tags %}
     {% assign relatedArticles = collections.articles | relatedArticles: tags, page.url %}
     {% include 'components/related-articles', articles: relatedArticles %}
-    {% include 'components/feature-support-summary', featureTags: tags %}
     {% button 'View All Articles', '/articles/', 'S' %}
   </aside>
 </main>
