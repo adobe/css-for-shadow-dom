@@ -90,6 +90,8 @@ const markdown = (content) => {
   }).renderInline(content);
 };
 
+const stripHtmlComments = (content = '') => content.replace(/<!--[\s\S]*?-->\s*/g, '');
+
 // Articles sharing any non-"articles" tag with the current article, most recent first
 const relatedArticles = (articles = [], tags = [], currentUrl, limit = 3) => {
   const sharedTags = [tags].flat().filter((tag) => tag && tag !== 'articles');
@@ -129,6 +131,7 @@ export default {
   testStatus,
   changelogEntryTitle,
   markdown,
+  stripHtmlComments,
   relatedArticles,
   featuresBySupport,
 };

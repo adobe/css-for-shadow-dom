@@ -30,7 +30,7 @@ eleventyExcludeFromCollections: true
         {%- if post.data.description %}
         <summary>{{ post.data.description | escape }}</summary>
         {%- endif %}
-        <content type="html">{{ post.content | renderTransforms(post.data.page, meta.origin) | escape }}</content>
+        <content type="html">{{ post.content | stripHtmlComments | renderTransforms(post.data.page, meta.origin) | escape }}</content>
     </entry>
     {%- endfor %}
 </feed>
