@@ -1,0 +1,41 @@
+---
+layout: base.liquid
+hideFooterKeys: true
+pagination:
+  data: collections.articleFeatures
+  size: 1
+  alias: feature
+permalink: "/articles/feature/{{ feature.slug }}/"
+---
+{% comment %}
+  /*
+   * Copyright 2026 Adobe. All rights reserved.
+   *
+   * This file is licensed to you under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License. You may obtain a copy
+   * of the License at <http://www.apache.org/licenses/LICENSE-2.0>
+   *
+   * Unless required by applicable law or agreed to in writing, software distributed under
+   * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR REPRESENTATIONS
+   * OF ANY KIND, either express or implied. See the License for the specific language
+   * governing permissions and limitations under the License.
+  */
+{% endcomment %}
+
+<header class='hero' style="--hero-image: url('{{ '/assets/images/hero-articles.png' | htmlBaseUrl: meta.origin }}')">
+  <div class='wrapper'>
+    <h1 class='spectrum-Heading spectrum-Heading--sizeXXL'>Feature Archive for {{ feature.label }}</h1>
+  </div>
+</header>
+
+<main class='wrapper with-sidebar'>
+  <div class='stack'>
+    {% for post in feature.posts %}
+      {% include 'components/article-summary' %}
+    {% endfor %}
+  </div>
+  <aside class='stack stack--gapM'>
+    {% include 'components/article-features' %}
+    {% button 'View All Articles', '/articles/', 'S' %}
+  </aside>
+</main>

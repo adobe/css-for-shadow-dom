@@ -9,7 +9,7 @@
     "node": "^22.22.3 || >=24.15.0"
   },
   "scripts": {
-    "start": "npm run clean && npm run changelogs && cross-env ENV=dev eleventy --serve",
+    "start": "npm run clean && npm run changelogs && cross-env ENV=dev eleventy --serve --quiet",
     "build": "npm run clean && npm run changelogs && cross-env ENV=prod eleventy",
     "build:deploy": "npm run clean && cross-env USE_COMMITTED_DATA=true ENV=prod eleventy",
     "debug": "DEBUG=Eleventy* npx @11ty/eleventy --serve",

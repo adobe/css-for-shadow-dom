@@ -26,9 +26,7 @@ permalink: "/"
       {{ meta.siteDescription }}
     </p>
     <div class='flex-row flex-row--baseline'>
-      {% button "/about/", "L", "staticWhite" %}
-      About the Project
-      {% endbutton %}
+      {% button 'About the Project', '/about/', 'L', 'staticWhite' %}
       <em class='text-wrap--pretty'
         >Maintained by
         <a href='https://opensource.adobe.com/spectrum-web-components/'>Adobe Spectrum Web Engineering</a></em
@@ -40,7 +38,7 @@ permalink: "/"
 <main class='wrapper stack'>
   {% for feature in collections.alphaOrderFeatures %}
     {% assign featureSlug = feature.data.title | slugify %}
-    <article id='{{ featureSlug }}' class='feature'>
+    <article id='{{ featureSlug }}' class='with-sidebar'>
       <div class='feature-card feature-card--{{ feature.data.support }}'>
         <div class='feature-card__header'>
           <h2 class='spectrum-Heading spectrum-Heading--sizeL'>
@@ -66,13 +64,15 @@ permalink: "/"
           </div>
         </div>
 
-        {% comment %}
-          TODO: populate once Blog is an available feature
-          <div class="feature-card__blog-cta padded">
-              <h3 class="spectrum-Body spectrum-Body--sizeS"><em>From the Blog - July 9</em></h3>
-              <a href="" class="link-subtle spectrum-Body-strong">A linked blog post title that pertains to this feature’s support</a>
-          </div>
-        {% endcomment %}
+        {% assign articlePost = collections.featureArticleCtas[feature.fileSlug] %}
+        {% if articlePost %}
+          <aside class='feature-card__article-cta padded'>
+            <h3 class='spectrum-Body spectrum-Body--sizeS'>
+              <em>Related Article - {{ articlePost.date | formatDate: 'MMMM D' }}</em>
+            </h3>
+            <a href='{{ articlePost.url }}' class='link-subtle spectrum-Body-strong'>{{ articlePost.data.title }}</a>
+          </aside>
+        {% endif %}
 
         {% if feature.data.wpt %}
           <div class='feature-card__wpt'>
@@ -93,9 +93,7 @@ permalink: "/"
               {%- include 'components/related-issues.liquid' -%}
             {%- endfor -%}
             {%- if feature.data.issues.size > 2 -%}
-              {%- button feature.url -%}
-              View All Issues
-              {%- endbutton -%}
+              {%- button 'View All Issues', feature.url -%}
             {% endif %}
           </div>
         </aside>

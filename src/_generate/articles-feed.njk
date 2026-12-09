@@ -1,0 +1,41 @@
+---
+permalink: "articles/feed.xml"
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ meta.lang }}">
+    <title>{{ meta.siteName }} Articles</title>
+    <subtitle>Expanded testing and usage details for making informed decisions on using modern CSS features with shadow DOM.</subtitle>
+    <link href="{{ page.url | htmlBaseUrl(meta.origin) }}" rel="self" />
+    <link href="{{ '/articles/' | htmlBaseUrl(meta.origin) }}" />
+    {%- if collections.articles.length %}
+    <updated>{{ collections.articles | getNewestCollectionItemDate | dateToRfc3339 }}</updated>
+    {%- endif %}
+    <id>{{ '/articles/' | htmlBaseUrl(meta.origin) }}</id>
+    <author>
+        <name>{{ meta.sitePublisher }}</name>
+    </author>
+    {%- for post in collections.articles | reverse %}
+    {%- set absolutePostUrl = post.url | htmlBaseUrl(meta.origin) %}
+    <entry>
+        <title>{{ post.data.title | escape }}</title>
+        <link href="{{ absolutePostUrl }}" />
+        <updated>{{ post.date | dateToRfc3339 }}</updated>
+        <id>{{ absolutePostUrl }}</id>
+        {%- if post.data.authors %}
+        {%- set authorList = post.data.authors.split(",") if post.data.authors is string else post.data.authors %}
+        {%- for author in authorList %}
+        {%- if author | trim %}
+        <author>
+            <name>{{ author | trim | escape }}</name>
+        </author>
+        {%- endif %}
+        {%- endfor %}
+        {%- endif %}
+        {%- if post.data.description %}
+        <summary>{{ post.data.description | escape }}</summary>
+        {%- endif %}
+        <content type="html">{{ post.content | stripHtmlComments | renderTransforms(post.data.page, meta.origin) | escape }}</content>
+    </entry>
+    {%- endfor %}
+</feed>

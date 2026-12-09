@@ -17,6 +17,9 @@ import shortcodes from './config/shortcodes.js';
 import plugins from './config/plugins/index.js';
 import pluginIcons from 'eleventy-plugin-icons';
 
+const compareTitles = (a, b) => (a || '').toLowerCase().localeCompare((b || '').toLowerCase());
+const sortByTitle = (items) => items.sort((a, b) => compareTitles(a.data.title, b.data.title));
+
 export default async function (eleventyConfig) {
   // Filters
   Object.keys(filters).forEach((filterName) => {
@@ -52,14 +55,69 @@ export default async function (eleventyConfig) {
     },
   });
 
-  eleventyConfig.addCollection('alphaOrderFeatures', (collectionsApi) => {
-    const allFeatures = collectionsApi.getFilteredByTag('features');
+  eleventyConfig.addCollection('alphaOrderFeatures', (collectionsApi) =>
+    sortByTitle(collectionsApi.getFilteredByTag('features')),
+  );
 
-    return allFeatures.sort((a, b) => {
-      const titleA = (a.data.title || '').toLowerCase();
-      const titleB = (b.data.title || '').toLowerCase();
-      return titleA.localeCompare(titleB);
+  // Feature categories used to tag articles, where tag names match feature slugs
+  eleventyConfig.addCollection('articleFeatures', (collectionsApi) => {
+    const features = collectionsApi.getFilteredByTag('features');
+    const featureSlugs = features.map((feature) => feature.fileSlug);
+    const articles = collectionsApi.getFilteredByTag('articles');
+    const tags = new Set(articles.flatMap((article) => article.data.tags).filter((tag) => tag !== 'articles'));
+
+    const tagIssues = articles
+      .map((article) => ({
+        path: article.inputPath,
+        unknownTags: article.data.tags.filter((tag) => tag !== 'articles' && !featureSlugs.includes(tag)),
+      }))
+      .filter(({ unknownTags }) => unknownTags.length);
+
+    if (tagIssues.length) {
+      const details = tagIssues.map(({ path, unknownTags }) => `  ${path}: ${unknownTags.join(', ')}`).join('\n');
+      const message = `[Articles] Tags that don't match a feature slug:\n${details}`;
+
+      // Fail production builds; dev only warns so the server keeps running
+      if (process.env.ENV === 'prod') {
+        throw new Error(message);
+      }
+
+      const yellowBold = (str) => `\x1b[1;33m${str}\x1b[0m`;
+      const divider = yellowBold('⚠'.repeat(40));
+      console.warn(`\n${divider}\n${yellowBold(message)}\n${divider}\n`);
+    }
+
+    return [...tags]
+      .map((slug) => {
+        const feature = features.find((item) => item.fileSlug === slug);
+        const posts = collectionsApi.getFilteredByTags('articles', slug).reverse();
+        return {
+          slug,
+          posts,
+          count: posts.length,
+          label: feature?.data.title || slug,
+          featureUrl: feature?.url,
+        };
+      })
+      .sort((a, b) => compareTitles(a.label, b.label));
+  });
+
+  // Latest article per feature slug for the home page article CTA. Articles tagged with
+  // multiple features are only assigned to the first feature in alphabetical order.
+  eleventyConfig.addCollection('featureArticleCtas', (collectionsApi) => {
+    const features = sortByTitle(collectionsApi.getFilteredByTag('features'));
+    const articles = collectionsApi.getFilteredByTag('articles').sort((a, b) => b.date - a.date);
+    const ctas = {};
+
+    articles.forEach((article) => {
+      const firstFeature = features.find((feature) => article.data.tags.includes(feature.fileSlug));
+
+      if (firstFeature && !ctas[firstFeature.fileSlug]) {
+        ctas[firstFeature.fileSlug] = article;
+      }
     });
+
+    return ctas;
   });
 
   // passthroughs

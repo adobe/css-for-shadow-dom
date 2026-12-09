@@ -11,7 +11,7 @@
  * governing permissions and limitations under the License.
  */
 
-.tag {
+.tag:not(.token) {
   padding: var(--tag-block-padding, 0.45em) 0.65em;
   border-radius: 4px;
   background-color: var(--tag-background, var(--color-accepted));
@@ -19,6 +19,7 @@
   font-weight: 500;
   line-height: 1;
   letter-spacing: 0.01em;
+  text-align: center;
 }
 
 .tag--supported {
@@ -42,4 +43,10 @@
 
 .tag--fail {
   --tag-background: var(--color-failing);
+}
+
+@media (forced-colors: active) {
+  .tag:not(.token) {
+    border: 0.5px solid;
+  }
 }

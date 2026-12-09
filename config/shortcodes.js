@@ -12,12 +12,13 @@
  */
 
 import { titleCase } from 'title-case';
-import supportLevels from '../src/_data/support-levels.js';
+import supportLevels, { shortSupportLevels } from '../src/_data/support-levels.js';
 
-const support = (supportLevel) => {
+const support = (supportLevel, short = false) => {
   const tagClass = `tag tag--${supportLevel} spectrum-Body spectrum-Body--sizeXS`;
+  const label = short ? shortSupportLevels[supportLevel] : supportLevels[supportLevel];
 
-  return `<span class="${tagClass}">${supportLevels[supportLevel]}</span>`;
+  return `<span class="${tagClass}">${label}</span>`;
 };
 
 const severity = (level) => {
@@ -34,6 +35,19 @@ const wptSources = (sources) => {
   return `<strong>WPT sources:</strong> ${sourceLinks.join(', ')}`;
 };
 
+const button = (content, href, btnSize, btnType) => {
+  const type = btnType || 'secondary';
+  const sizeClass = btnSize ? ` spectrum-Button--size${btnSize}` : '';
+  const classes = `spectrum-Button spectrum-Button--fill spectrum-Button--${type}${sizeClass}`;
+  const label = `<span class="spectrum-Button-label">${content}</span>`;
+
+  if (href) {
+    return `<a href="${href}" class="${classes}">${label}</a>`;
+  } else {
+    return `<button class="${classes}">${label}</button>`;
+  }
+};
+
 const year = () => `${new Date().getFullYear()}`;
 
 const severityStatus = (before, after) => (before === 'FAIL' && after === 'PASS' ? 'improved' : 'regressed');
@@ -42,6 +56,7 @@ export default {
   support,
   severity,
   wptSources,
+  button,
   year,
   severityStatus,
 };

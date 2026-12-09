@@ -35,7 +35,7 @@ layout: base.liquid
     {{ description }}
   </p>
 
-  <article class='feature'>
+  <article class='with-sidebar'>
     <div class='feature-card feature-card--{{ support }}'>
       <div class='feature-card__body'>
         {% include 'components/support-definition' %}
@@ -62,16 +62,11 @@ layout: base.liquid
       {% endif %}
     </div>
     <aside class='feature__sidebar'>
-      {% comment %}
-         TODO: populate once Blog is an available feature
-         <div class="feature-layout__blog-posts padded">
-            <h3 class="spectrum-Body spectrum-Body--sizeS spectrum-Body-strong">From the Blog</h3>
-            <ul class="spectrum-Body spectrum-Body--sizeS">
-                <li><em>July 1:</em> <a href="">A linked blog post title that pertains to this feature’s support</a></li>
-                <li><em>April 24:</em> <a href="">Another related blog post</a></li>
-            </ul>
-        </div>
-      {% endcomment %}
+      {% assign relatedArticles = collections[page.fileSlug] | reverse %}
+      {% include 'components/related-articles',
+        articles: relatedArticles,
+        class: 'feature-layout__article-posts padded'
+      %}
 
       {% if resources %}
         <div class='padded'>

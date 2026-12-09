@@ -1,0 +1,191 @@
+/*
+ * Copyright 2026 Adobe. All rights reserved.
+ * 
+ * This file is licensed to you under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License. You may obtain a copy
+ * of the License at <http://www.apache.org/licenses/LICENSE-2.0>
+ * 
+ * Unless required by applicable law or agreed to in writing, software distributed under
+ * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR REPRESENTATIONS
+ * OF ANY KIND, either express or implied. See the License for the specific language
+ * governing permissions and limitations under the License.
+ */
+
+code,
+pre {
+  font-family: source-code-pro, 'Source Code Pro', Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+}
+
+code {
+  background-color: var(--background-neutral);
+  font-size: 1.75ex;
+  padding: 0.08em 0.15em;
+  border-radius: 0.25em;
+}
+
+code[class*='language-'],
+pre[class*='language-'] {
+  background: none;
+  line-height: 1.5;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  overflow-wrap: normal;
+  word-wrap: normal;
+  tab-size: 4;
+  hyphens: none;
+}
+
+/* Code blocks */
+pre[class*='language-'] {
+  max-inline-size: min(90ch - 2em, calc(100vw - 2em));
+  margin: 2rem 0;
+  padding: 1em;
+  border-radius: 0.3em;
+  overflow: auto;
+  color: color-mix(in hsl, var(--color-light), var(--text-body) 20%);
+}
+
+:not(pre) > code[class*='language-'],
+pre[class*='language-'] {
+  background: var(--text-body);
+}
+
+/* Inline code */
+:not(pre) > code[class*='language-'] {
+  padding: 0.1em;
+  border-radius: 0.3em;
+  white-space: normal;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #d4d0ab;
+}
+
+.token.punctuation {
+  color: var(--color-light);
+}
+
+.token.property,
+.token.tag,
+.token.constant,
+.token.symbol {
+  color: color-mix(in hsl, var(--color-supported), white 25%);
+}
+
+.token.attr-name,
+.token.boolean,
+.token.number {
+  color: color-mix(in hsl, var(--color-accepted), white 20%);
+}
+
+.token.string,
+.token.char,
+.token.builtin {
+  color: color-mix(in hsl, var(--gradient-stop), white 35%);
+}
+
+.token.deleted {
+  color: color-mix(in hsl, var(--text-neutral), white 25%);
+}
+
+.token.inserted {
+  color: color-mix(in hsl, var(--color-accepted), white 20%);
+}
+
+.token.selector,
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.language-scss .token.string,
+.style .token.string,
+.token.variable {
+  color: color-mix(in hsl, var(--gradient-mid), white 20%);
+}
+
+.token.function {
+  color: color-mix(in hsl, var(--color-accepted), white 20%);
+}
+
+.token.atrule,
+.token.attr-value {
+  color: var(--color-light);
+}
+
+.token.keyword {
+  color: color-mix(in hsl, var(--color-supported), white 20%);
+}
+
+.token.regex,
+.token.important {
+  color: var(--color-caution);
+}
+
+.token.important,
+.token.bold {
+  font-weight: bold;
+}
+
+.token.italic {
+  font-style: italic;
+}
+
+.token.entity {
+  cursor: help;
+}
+
+@media screen and (forced-colors: active) {
+  code:not([class*='language-']) {
+    border: 0.5px solid;
+  }
+
+  code[class*='language-'],
+  pre[class*='language-'] {
+    background: window;
+    color: windowText;
+  }
+
+  :not(pre) > code[class*='language-'],
+  pre[class*='language-'] {
+    background: window;
+  }
+
+  pre[class*='language-'] {
+    border: 1px solid;
+  }
+
+  .token.important {
+    background: highlight;
+    color: window;
+    font-weight: normal;
+  }
+
+  .token.atrule,
+  .token.attr-value,
+  .token.function,
+  .token.keyword,
+  .token.operator,
+  .token.selector {
+    font-weight: bold;
+  }
+
+  .token.attr-value,
+  .token.comment,
+  .token.doctype,
+  .token.function,
+  .token.keyword,
+  .token.operator,
+  .token.property,
+  .token.string {
+    color: highlight;
+  }
+
+  .token.attr-value,
+  .token.url {
+    font-weight: normal;
+  }
+}
