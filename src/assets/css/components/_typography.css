@@ -60,6 +60,12 @@
     border-radius: 1rem;
     background-image: linear-gradient(to bottom, var(--gradient-start), var(--gradient-stop));
   }
+
+  @media (forced-colors: active) {
+    & {
+      border-inline-start: 0.25rem solid;
+    }
+  }
 }
 
 .post {

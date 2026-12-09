@@ -26,7 +26,6 @@ code {
 code[class*='language-'],
 pre[class*='language-'] {
   background: none;
-  font-size: 1rem;
   line-height: 1.5;
   text-align: left;
   white-space: pre;
@@ -39,7 +38,7 @@ pre[class*='language-'] {
 
 /* Code blocks */
 pre[class*='language-'] {
-  max-inline-size: min(760px, calc(100vw - 2rem));
+  max-inline-size: min(90ch - 2em, calc(100vw - 2em));
   margin: 2rem 0;
   padding: 1em;
   border-radius: 0.3em;
