@@ -1,11 +1,11 @@
 {
-  "snapshotDate": "2026-12-09",
+  "snapshotDate": "2026-12-18",
   "data": {
     "browserVersions": {
       "chrome": "159",
-      "edge": "158",
+      "edge": "159",
       "firefox": "162",
-      "safari": "27.2"
+      "safari": "27.3"
     },
     "results": [
       {
@@ -183,16 +183,9 @@
           "chrome": "passes",
           "edge": "passes",
           "firefox": "passes",
-          "safari": "fails"
+          "safari": "passes"
         },
-        "failing": {
-          "Match the ::part as a container for ::before on ::part elements": {
-            "chrome": "PASS",
-            "edge": "PASS",
-            "firefox": "PASS",
-            "safari": "FAIL"
-          }
-        },
+        "failing": null,
         "passing": [
           "Match container in outer tree",
           "Match container in the shadow tree for a host child in the host child's tree scope",
@@ -201,6 +194,7 @@
           "Match ::part's parent in the shadow tree as the container for ::part",
           "Match ::slotted as a container for its ::before",
           "Match container in outer tree for :host::before",
+          "Match the ::part as a container for ::before on ::part elements",
           "Match container for ::part selector in inner shadow tree for exportparts",
           "Match container for slot light tree child fallback",
           "Should match parent container inside shadow tree for ::part()",

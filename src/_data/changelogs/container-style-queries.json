@@ -1,5 +1,24 @@
 [
   {
+    "id": "2026-12-18-automated",
+    "date": "2026-12-18",
+    "type": "automated",
+    "severity": "improvement",
+    "summary": "🎉 New milestone, ✔ 2 improvements",
+    "changes": [
+      {
+        "type": "test-removed",
+        "test": "Match the ::part as a container for ::before on ::part elements",
+        "severity": "improvement"
+      },
+      {
+        "type": "milestone",
+        "milestone": "all-browsers-passing",
+        "severity": "improvement"
+      }
+    ]
+  },
+  {
     "id": "2026-12-02-automated",
     "date": "2026-12-02",
     "type": "automated",
