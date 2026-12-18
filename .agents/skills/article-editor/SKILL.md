@@ -1,6 +1,6 @@
 ---
 name: article-editor
-description: Prepare, review, or finalize an article. Use when an author is drafting, editing, or getting an article ready to publish. Checks frontmatter, title and slug, structure, code snippets, and support claims. Structural and mechanical only, it does not impose voice.
+description: Prepare, review, or finalize Markdown articles under src/articles in this repository. Use when an author is drafting, editing, proofreading, or getting an article ready to publish. Checks frontmatter, title and slug, structure, code snippets, and support claims. Structural and mechanical only, it does not impose voice.
 ---
 
 # Article Preparation
@@ -10,6 +10,8 @@ Use this skill to prepare an article, which is any markdown file under `src/arti
 Articles may be written outside the platform, so assume the draft arrives without the site's metadata or conventions applied.
 
 ## 1. Intake
+
+Follow the requested mode: for review-only requests, report findings and suggestions without editing files. When edits are requested, apply changes within the agreed scope. If the mode is unclear, ask before modifying files.
 
 Before reviewing, confirm the following with the author (use the ask tool, pre-filling answers inferred from the draft):
 
@@ -22,7 +24,7 @@ Use the answers as the yardstick for every check below. Skip questions already a
 
 ## 2. Frontmatter
 
-Every article needs this frontmatter. Check each field and produce a complete block at the end.
+Every article needs this frontmatter. Check each field and produce a complete block at the end when all required values are known. Preserve existing authors and dates unless the author requests a change; ask for missing values rather than inventing them.
 
 ```
 ---
@@ -46,6 +48,7 @@ date: YYYY-MM-DD
 - The file slug becomes the URL. Derive it from the title: lowercase, hyphenated, with connecting words dropped (such as "and", "for", "in", "the"). Also drop generic filler nouns (such as "features") when the slug stays clear. Keep the core nouns and the main search terms, and do not stuff keywords.
 - Example: "Cross-Boundary CSS Features for Theming and Layout in Shadow DOM" becomes `cross-boundary-css-theming-layout-shadow-dom`.
 - Warn the author that the slug is the permanent URL once published.
+- Require explicit author confirmation before renaming a published article's slug. If publication status is unknown, confirm it before renaming.
 
 ## 4. Structure
 
@@ -81,6 +84,6 @@ Rich demos may be added in a future version of this skill. For now, snippets are
 End a review with:
 
 - A short checklist of findings, leading with the issues that most affect accuracy or the thesis. Label each item as **fix before publishing** or **optional**.
-- The finished frontmatter block.
+- The finished frontmatter block, or a block labeled **proposed frontmatter** if details remain unresolved. Clearly mark unresolved values as placeholders, list them under "Needs verification", and do not write those placeholders into the article.
 - The recommended slug.
 - A "Needs verification" list for anything the author should confirm against the feature pages or a primary source.
